@@ -3,99 +3,71 @@
 <html lang="my">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dhamma Gift for Life</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;padding:20px;
- font-family:Arial,sans-serif;
- background:#f7faf7;color:#24352b;
+body {
+  font-family: sans-serif;
+  background: #f5f1e7;
+  text-align: center;
+  padding: 20px;
+  color: #49351f;
 }
-header{text-align:center;padding:22px 5px}
-h1{color:#187746;font-size:25px}
-.welcome{font-size:17px;line-height:1.8}
-.menu{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
- margin-top:25px;
+h1 { color: #8b5a16; }
+.menu button {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 12px auto;
+  padding: 17px;
+  border: none;
+  border-radius: 12px;
+  background: #8b5a16;
+  color: white;
+  font-size: 17px;
 }
-.item{
- background:white;border:1px solid #dce8df;
- border-radius:15px;
- min-height:115px;
- display:flex;flex-direction:column;
- align-items:center;justify-content:center;
- gap:12px;padding:12px;
- font-size:16px;font-weight:bold;
- text-align:center;
- box-shadow:0 2px 6px #00000008;
- cursor:pointer;
+#content {
+  max-width: 420px;
+  margin: 20px auto;
+  padding: 18px;
+  background: white;
+  border-radius: 12px;
+  line-height: 1.8;
 }
-.item:active{background:#e6f4eb}
-.icon{font-size:27px}
-#result{
- margin-top:22px;padding:18px;
- background:white;border-radius:14px;
- line-height:1.8;min-height:70px;
-}
-footer{text-align:center;color:#718075;
- margin-top:28px;font-size:13px}
 </style>
 </head>
 <body>
-<header>
-<h1>☸ Dhamma Gift for Life</h1>
-<div class="welcome">
-မင်္ဂလာပါ။ Dhamma Library မှ
-ကြိုဆိုပါတယ်။ ဘာများ ကူညီပေးရမလဲ။
-</div>
-</header>
+
+<h1>ဓမ္မလက်ဆောင်</h1>
+<p>Dhamma Gift for Life Library</p>
 
 <div class="menu">
-<button class="item" onclick="show('မြန်မာတရားတော်များ')">
-<span class="icon">📖</span>မြန်မာတရားတော်များ
-</button>
-<button class="item" onclick="show('English Talks')">
-<span class="icon">🎧</span>English Talks
-</button>
-<button class="item" onclick="show('တရားရှာဖွေရန်')">
-<span class="icon">🔍</span>တရားရှာဖွေရန်
-</button>
-<button class="item" onclick="show('ဓမ္မစာအုပ်များ')">
-<span class="icon">📚</span>ဓမ္မစာအုပ်များ
-</button>
-<button class="item" onclick="show('ဓမ္မမေးမြန်းရန်')">
-<span class="icon">💬</span>ဓမ္မမေးမြန်းရန်
-</button>
-<button class="item" onclick="show('အရှင်ဘုရားထံ ဆက်သွယ်ရန်')">
-<span class="icon">🙏</span>ဆက်သွယ်ရန်
-</button>
+<button onclick="showPage(1)">မြန်မာတရားတော်များ</button>
+<button onclick="showPage(2)">English Talks</button>
+<button onclick="showPage(3)">တရားရှာဖွေရန်</button>
+<button onclick="showPage(4)">ဓမ္မစာအုပ်များ</button>
+<button onclick="showPage(5)">ဓမ္မမေးမြန်းရန်</button>
+<button onclick="showPage(6)">အရှင်ဘုရားထံ ဆက်သွယ်ရန်</button>
 </div>
 
-<div id="result">
-အထက်ပါ Menu များထဲမှ တစ်ခုကို ရွေးချယ်ပါ။
+<div id="content">
+ဓမ္မလက်ဆောင်စာကြည့်တိုက်မှ ကြိုဆိုပါသည်။
+အပေါ်ရှိ Menu တစ်ခုကို ရွေးချယ်ပါ။
 </div>
-
-<footer>
-Dhamma Gift for Life Library
-</footer>
 
 <script>
-const tg=window.Telegram.WebApp;
-tg.ready();
-tg.expand();
-
-function show(name){
- document.getElementById('result').innerText=
- "သင်ရွေးချယ်ထားသော အပိုင်း - "+name+
- "\n\nဤအပိုင်းကို ဆက်လက်ပြင်ဆင်နေပါသည်။";
- if(tg.HapticFeedback){
- tg.HapticFeedback.impactOccurred('light');
- }
+function showPage(number) {
+  const pages = {
+    1: "မြန်မာတရားတော်များ<br>တရားဖိုင်များကို ဤနေရာတွင် စုစည်းပေးပါမည်။",
+    2: "English Talks<br>English Dhamma talks များကို ဤနေရာတွင် စုစည်းပေးပါမည်။",
+    3: "တရားရှာဖွေရန်<br>တရားအမည်ဖြင့် ရှာဖွေနိုင်ရန် ဆက်လက်ပြင်ဆင်ပေးပါမည်။",
+    4: "ဓမ္မစာအုပ်များ<br>PDF စာအုပ်များကို ဤနေရာတွင် စုစည်းပေးပါမည်။",
+    5: "ဓမ္မမေးမြန်းရန်<br>ဓမ္မမေးခွန်းများ မေးမြန်းနိုင်ရန် ဆက်လက်ပြင်ဆင်ပေးပါမည်။",
+    6: "ဆက်သွယ်ရန်<br>ဆက်သွယ်ရေးအချက်အလက်များကို ဤနေရာတွင် ထည့်သွင်းပေးပါမည်။"
+  };
+  document.getElementById("content").innerHTML = pages[number];
 }
 </script>
+
 </body>
 </html>
